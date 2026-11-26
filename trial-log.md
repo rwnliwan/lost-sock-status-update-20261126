@@ -36,3 +36,14 @@
 - GitHub repo-create hit the rolling rate limit on first try
   ("created too many repositories, too quickly") — retry after a wait;
   push + About pending on repo creation.
+- Bundle v2 (from final HEAD 0dd56bb): bundle-6-v2.tar.gz, 204,071 B, sha256
+  081197f4f9ca4cef4123212b649b436459a51849c427bbc8691027ba3e54be08
+  (0 usage rows attached — same subagent-flush reason; coordinator re-bundles).
+- Check v2 (commit 0dd56bb37eaadd67ab7c1eaa271df0930045a508):
+  **13 passed, 1 failed, 5 skipped, 5 at-submission.**
+  Only failure: thinking_priced (0 usage rows). thinking_reproduces 90.0%
+  (45/50 lines), thinking_revised PASS (trial-log.md from 3 messages).
+- 26 Nov ~15:37 WITA — update koordinator: rate limit GitHub masih aktif
+  (10 repo dibuat hari ini: 7 batch-7 + 3 batch-8); JANGAN hammer gh repo
+  create (maks 1× ulang). Repo GitHub BELUM dibuat — koordinator yang
+  membuat repo + push + set About sesudah window pulih, lalu re-bundle.
