@@ -24,4 +24,15 @@
 
 ## Bundle / check
 
-(to fill after bundle v1 + check v1)
+- Bundle v1: bundle-6-v1.tar.gz, 192,063 B, sha256
+  abec88e7fb84a58add88dc46329b8794b9ea7d35f802a01646678f91115999e1
+  (session 40032ba3-53e4-40de-b93d-6a2a1f696d15, 0 usage rows attached —
+  subagent rows flush only when the run completes; coordinator re-bundles).
+- Check v1 (kit fresh, commit 2d9daaa17a3eb07829af7d722769ffd4f72d6ce3):
+  **13 passed, 1 failed, 5 skipped, 5 at-submission.**
+  Only failure: thinking_priced (0 usage rows — expected, see above).
+  thinking_reproduces 87.1% (34/39 lines), thinking_revised PASS
+  (trial-log.md from 2 messages), entrypoint main.ts 6 authored lines.
+- GitHub repo-create hit the rolling rate limit on first try
+  ("created too many repositories, too quickly") — retry after a wait;
+  push + About pending on repo creation.
